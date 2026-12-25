@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#101B45" />
+  <title>Admin Dashboard — Pentacle Newyork Expo 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #101B45;
+      --royal: #172C83;
+      --white: #FFFFFF;
+      --gold: #D6B66A;
+      --ivory: #F8F7F2;
+      --grey: #F1F3F8;
+      --text: #141B34;
+      --muted: #5A647E;
+      --border: #E2E6F0;
+      --danger: #C53030;
+      --success: #047857;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--ivory);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--ivory);
+    }
+    @media (min-width: 520px) {
+      body { background: linear-gradient(145deg, #0B1333, #101B45, #172C83); padding: 24px 12px; }
+      .shell { border-radius: 30px; min-height: calc(100vh - 48px); overflow: hidden; box-shadow: 0 28px 80px rgba(0,0,0,0.45); }
+    }
+
+    /* Login */
+    .login-view {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 22px;
+      background: linear-gradient(165deg, #0B1333, var(--navy) 55%, var(--royal));
+      color: var(--white);
+      text-align: center;
+    }
+    .logo-ring {
+      width: 82px; height: 82px; border-radius: 50%; overflow: hidden;
+      margin: 0 auto 16px; border: 2px solid var(--gold); background: #fff;
+    }
+    .logo-ring img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.62); }
+    .login-view h1 { font-family: 'Playfair Display', serif; font-size: 26px; margin-bottom: 6px; }
+    .login-view p { font-size: 13px; color: rgba(255,255,255,0.8); margin-bottom: 24px; }
+    .login-card {
+      background: var(--white); color: var(--text); border-radius: 20px; padding: 22px;
+      text-align: left; box-shadow: 0 18px 40px rgba(0,0,0,0.3);
+    }
+    .login-card label { display: block; font-size: 12.5px; font-weight: 600; color: var(--navy); margin-bottom: 7px; }
+    .login-card input {
+      width: 100%; height: 48px; border-radius: 12px; border: 1.5px solid var(--border);
+      padding: 0 14px; font-size: 15px; font-family: inherit; margin-bottom: 14px; outline: none;
+    }
+    .login-card input:focus { border-color: var(--royal); }
+    .btn {
+      width: 100%; min-height: 48px; border-radius: 12px; border: none;
+      font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none;
+    }
+    .btn-navy { background: linear-gradient(135deg, var(--navy), var(--royal)); color: #fff; border: 1px solid rgba(214,182,106,0.45); }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+    .btn-sm { min-height: 40px; font-size: 12px; border-radius: 10px; }
+    .err { color: var(--danger); font-size: 12px; margin-bottom: 10px; min-height: 16px; }
+
+    /* Dashboard */
+    .dash-header {
+      background: linear-gradient(160deg, var(--navy), var(--royal));
+      color: #fff; padding: 20px 18px 26px;
+      border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
+    }
+    .dash-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .dash-top h1 { font-family: 'Playfair Display', serif; font-size: 20px; }
+    .logout-btn {
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
+      color: #fff; font-size: 11.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-card {
+      background: rgba(255,255,255,0.11); border: 1px solid rgba(214,182,106,0.35);
+      border-radius: 14px; padding: 12px 14px;
+    }
+    .stat-card strong { display: block; font-size: 24px; color: #F5E2B1; }
+    .stat-card span { font-size: 11px; color: rgba(255,255,255,0.82); }
+
+    .dash-body { padding: 16px; }
+    .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .search-box {
+      width: 100%; height: 46px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: #fff; padding: 0 14px; font-size: 14px; font-family: inherit; margin-bottom: 14px; outline: none;
+    }
+    .search-box:focus { border-color: var(--royal); }
+
+    .visitor-card {
+      background: #fff; border-radius: 16px; padding: 14px; margin-bottom: 10px;
+      border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(16,27,69,0.04);
+    }
+    .vc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .vc-name { font-size: 15px; font-weight: 700; color: var(--navy); }
+    .vc-token {
+      font-size: 11px; font-weight: 700; color: var(--navy);
+      background: #F4EBD0; border: 1px solid var(--gold); padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .vc-meta { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .vc-foot {
+      margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--grey);
+      display: flex; justify-content: space-between; font-size: 11px; color: var(--muted);
+    }
+    .badge-ok { color: var(--success); font-weight: 600; }
+    .badge-pending { color: #B45309; font-weight: 600; }
+    .empty { text-align: center; color: var(--muted); padding: 30px 12px; font-size: 13px; }
+
+    /* QR Panel */
+    .qr-card {
+      background: #fff; border-radius: 18px; padding: 18px; text-align: center;
+      border: 1.5px solid rgba(214,182,106,0.5); margin-bottom: 16px;
+    }
+    .qr-card img { width: 200px; height: 200px; margin: 10px auto; display: block; border-radius: 10px; }
+    .qr-card h3 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 18px; margin-bottom: 4px; }
+    .qr-card p { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .qr-url { font-size: 11px; color: var(--royal); word-break: break-all; margin: 8px 0 12px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- LOGIN VIEW -->
+    <section id="login-view" class="login-view">
+      <div class="logo-ring">
+        <img src="/images/logo.jpg" alt="Pentacle Newyork Logo" />
+      </div>
+      <h1>Admin Portal</h1>
+      <p>Pentacle Newyork &bull; Jubilant Tamilnadu 2027</p>
+      <form id="login-form" class="login-card">
+        <label for="admin-password">Administrator Passcode</label>
+        <input type="password" id="admin-password" placeholder="Enter passcode" required />
+        <div class="err" id="login-err"></div>
+        <button type="submit" class="btn btn-navy">Sign In Securely</button>
+      </form>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="dash-view" hidden>
+      <header class="dash-header">
+        <div class="dash-top">
+          <h1>Expo 2027 Admin</h1>
+          <button class="logout-btn" id="logout-btn">Logout</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><strong id="st-total">0</strong><span>Total Registrations</span></div>
+          <div class="stat-card"><strong id="st-today">0</strong><span>Today's Registrations</span></div>
+          <div class="stat-card"><strong id="st-tokens">0</strong><span>Lucky Draw Tokens</span></div>
+          <div class="stat-card"><strong id="st-unsynced">0</strong><span>Pending Sheet Sync</span></div>
+        </div>
+      </header>
+
+      <div class="dash-body">
+        <div class="actions-grid">
+          <button class="btn btn-navy btn-sm" id="btn-export-excel">⬇ Export Excel</button>
+          <a class="btn btn-outline btn-sm" id="btn-open-sheet" href="#" target="_blank" rel="noopener">↗ Google Sheet</a>
+          <button class="btn btn-outline btn-sm" id="btn-toggle-qr">QR Stand Code</button>
+          <button class="btn btn-outline btn-sm" id="btn-sync-sheets">↻ Sync Sheets</button>
+        </div>
+
+        <div id="qr-panel" class="qr-card" hidden>
+          <h3>SCAN HERE TO REGISTER</h3>
+          <p>Discover Pentacle Newyork Company.<br />Register. Receive Your Unique Token. Stay Connected.</p>
+          <img id="admin-qr-img" src="" alt="Exhibition Stand QR Code" />
+          <div class="qr-url" id="admin-qr-url"></div>
+          <button class="btn btn-navy btn-sm" id="btn-download-qr">Download High-Res QR</button>
+        </div>
+
+        <input type="search" id="search-input" class="search-box" placeholder="Search by name, mobile, or token..." />
+
+        <div id="visitors-list">
+          <p class="empty">Loading registrations...</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      const TOKEN_KEY = 'pny_admin_session';
+      let sessionToken = localStorage.getItem(TOKEN_KEY) || '';
+      let sheetUrl = 'https://docs.google.com/spreadsheets/d/1x9m_mM_Kk7scY3c68DdplsKlXSpAbdK8oGUFQLdAAw4/edit?gid=0#gid=0';
+      let qrDataUrl = '';
+
+      const loginView = document.getElementById('login-view');
+      const dashView = document.getElementById('dash-view');
+
+      function showLogin() {
+        loginView.hidden = false;
+        dashView.hidden = true;
+      }
+      function showDash() {
+        loginView.hidden = true;
+        dashView.hidden = false;
+        loadOverview();
+      }
+
+      if (sessionToken) showDash();
+
+      document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const err = document.getElementById('login-err');
+        err.textContent = '';
+        const password = document.getElementById('admin-password').value;
+        try {
+          const res = await fetch('/api/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            err.textContent = data.error || 'Login failed.';
+            return;
+          }
+          sessionToken = data.token;
+          localStorage.setItem(TOKEN_KEY, sessionToken);
+          showDash();
+        } catch (_) {
+          err.textContent = 'Connection error.';
+        }
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', async () => {
+        try {
+          await fetch('/api/admin/logout', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${sessionToken}` },
+          });
+        } catch (_) {}
+        sessionToken = '';
+        localStorage.removeItem(TOKEN_KEY);
+        showLogin();
+      });
+
+      async function loadOverview(search = '') {
+        const listEl = document.getElementById('visitors-list');
+        try {
+          const res = await fetch(`/api/admin/overview?search=${encodeURIComponent(search)}`, {
+            headers: { Authorization: `Bearer ${sessionToken}` },
+          });
+          if (res.status === 401) {
+            sessionToken = '';
+            localStorage.removeItem(TOKEN_KEY);
+            showLogin();
+            return;
+          }
+          const data = await res.json();
+          if (!data.success) return;
+
+          document.getElementById('st-total').textContent = data.stats.total;
+          document.getElementById('st-today').textContent = data.stats.today;
+          document.getElementById('st-tokens').textContent = data.stats.tokens;
+          document.getElementById('st-unsynced').textContent = data.stats.unsynced;
+
+          sheetUrl = data.sheetUrl || sheetUrl;
+          document.getElementById('btn-open-sheet').href = sheetUrl;
+
+          if (!data.records.length) {
+            listEl.innerHTML = '<p class="empty">No matching registrations found.</p>';
+            return;
+          }
+
+          listEl.innerHTML = data.records.map((r) => `
+            <article class="visitor-card">
+              <div class="vc-top">
+                <div class="vc-name">${esc(r.full_name)}</div>
+                <span class="vc-token">${esc(r.token_number)}</span>
+              </div>
+              <div class="vc-meta">
+                <div>📱 ${esc(r.full_mobile)}</div>
+                <div>✉️ ${esc(r.email)}</div>
+                <div>📍 ${esc(r.address)}</div>
+              </div>
+              <div class="vc-foot">
+                <span>${esc(r.reg_date)} &bull; ${esc(r.reg_time)}</span>
+                <span class="${r.sheet_synced ? 'badge-ok' : 'badge-pending'}">
+                  ${r.sheet_synced ? '✓ Synced' : '• DB Saved'}
+                </span>
+              </div>
+            </article>
+          `).join('');
+        } catch (_) {
+          listEl.innerHTML = '<p class="empty">Failed to load records.</p>';
+        }
+      }
+
+      let searchTimer;
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => loadOverview(e.target.value.trim()), 250);
+      });
+
+      document.getElementById('btn-export-excel').addEventListener('click', () => {
+        window.location.href = `/api/admin/export-excel?token=${encodeURIComponent(sessionToken)}`;
+      });
+
+      document.getElementById('btn-sync-sheets').addEventListener('click', async () => {
+        try {
+          const res = await fetch('/api/admin/sync-sheets', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${sessionToken}` },
+          });
+          const data = await res.json();
+          if (!data.success) {
+            alert(data.error || 'Could not sync.');
+          } else {
+            alert(`Sync complete: ${data.synced} of ${data.attempted} pending rows synced.`);
+            loadOverview(document.getElementById('search-input').value.trim());
+          }
+        } catch (_) {
+          alert('Network error.');
+        }
+      });
+
+      document.getElementById('btn-toggle-qr').addEventListener('click', async () => {
+        const panel = document.getElementById('qr-panel');
+        panel.hidden = !panel.hidden;
+        if (!panel.hidden && !qrDataUrl) {
+          const res = await fetch('/api/qr');
+          const data = await res.json();
+          if (data.success) {
+            qrDataUrl = data.qrDataUrl;
+            document.getElementById('admin-qr-img').src = qrDataUrl;
+            document.getElementById('admin-qr-url').textContent = data.url;
+          }
+        }
+      });
+
+      document.getElementById('btn-download-qr').addEventListener('click', () => {
+        if (!qrDataUrl) return;
+        const a = document.createElement('a');
+        a.href = qrDataUrl;
+        a.download = 'Pentacle_Newyork_Expo_2027_QR.png';
+        a.click();
+      });
+
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+        }[m]));
+      }
+    })();
+  </script>
+</body>
+</html>

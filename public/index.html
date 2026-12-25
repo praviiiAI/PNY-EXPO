@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#101B45" />
+  <title>Pentacle Newyork Company — Jubilant Tamilnadu 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Desktop wrapper gently frames the smartphone-only experience -->
+  <div class="mobile-shell">
+    <div class="phone-frame">
+
+      <!-- ==================== SCREEN 1: PREMIUM COMPANY WELCOME ==================== -->
+      <section id="screen-welcome" class="screen active" aria-label="Welcome to Pentacle Newyork">
+        <div class="hero-navy">
+          <div class="event-pill">JUBILANT TAMILNADU 2027</div>
+
+          <div class="logo-ring">
+            <img src="/images/logo.jpg" alt="Pentacle Newyork Company Official Logo" class="brand-logo" />
+          </div>
+
+          <p class="est-label">ESTABLISHED 2018</p>
+          <div class="company-wordmark">PENTACLE NEWYORK COMPANY</div>
+          <div class="gold-divider"></div>
+
+          <h1 class="hero-title">Welcome to<br />Pentacle Newyork</h1>
+          <p class="hero-subtitle">Discover Opportunities. Build Connections. Create Your Future.</p>
+        </div>
+
+        <div class="ivory-body">
+          <!-- Brand Introduction -->
+          <div class="card intro-card">
+            <p class="intro-lead">Welcome to Pentacle Newyork Company!</p>
+            <p>Since 2018, we have been focused on creating opportunities through customization, manufacturing and international online business.</p>
+            <p>We connect manufacturing capabilities with global online marketplaces and help aspiring entrepreneurs explore new business opportunities through our business model.</p>
+            <p class="intro-closing">Discover our journey, explore our franchise opportunities and connect with our team.</p>
+          </div>
+
+          <!-- Proprietor Section (editable placeholders, zero invented credentials) -->
+          <div class="section-heading">
+            <span class="mini-kicker">LEADERSHIP</span>
+            <h2>Company Proprietors</h2>
+          </div>
+
+          <div class="proprietors-grid">
+            <article class="proprietor-card">
+              <div class="portrait-wrap">
+                <img src="/images/proprietor1.jpg" alt="Pentacle Newyork Company Proprietor 1" loading="eager" />
+              </div>
+              <div class="proprietor-meta">
+                <h3>Proprietor</h3>
+                <p>Designation Placeholder</p>
+              </div>
+            </article>
+
+            <article class="proprietor-card">
+              <div class="portrait-wrap">
+                <img src="/images/proprietor2.jpg" alt="Pentacle Newyork Company Proprietor 2" loading="eager" />
+              </div>
+              <div class="proprietor-meta">
+                <h3>Proprietor</h3>
+                <p>Designation Placeholder</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Company Highlights -->
+          <div class="section-heading">
+            <span class="mini-kicker">OUR FOUNDATION</span>
+            <h2>Why Connect With Us</h2>
+          </div>
+
+          <div class="highlights-list">
+            <div class="highlight-card">
+              <div class="hl-icon">01</div>
+              <div>
+                <h3>Established in 2018</h3>
+                <p>A dedicated custom manufacturing &amp; personalization journey built on trust and quality.</p>
+              </div>
+            </div>
+
+            <div class="highlight-card">
+              <div class="hl-icon">02</div>
+              <div>
+                <h3>Custom Manufacturing &amp; Personalization</h3>
+                <p>Tailored product creation designed to stand out across modern consumer markets.</p>
+              </div>
+            </div>
+
+            <div class="highlight-card">
+              <div class="hl-icon">03</div>
+              <div>
+                <h3>International Online Business &amp; Franchise Opportunities</h3>
+                <p>Connecting Indian manufacturing with global marketplaces for aspiring entrepreneurs.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main CTA -->
+          <div class="cta-block">
+            <button type="button" class="btn-primary" id="btn-start-register">
+              <span>EXPLORE &amp; REGISTER NOW</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+            <p class="venue-footnote">CODISSIA Trade Fair Complex, Coimbatore</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: SMART REGISTRATION FORM ==================== -->
+      <section id="screen-register" class="screen" aria-label="Visitor Registration">
+        <div class="sub-header">
+          <button type="button" class="back-btn" id="btn-back-welcome" aria-label="Back to Welcome">
+            ←
+          </button>
+          <div class="sub-header-brand">
+            <div class="mini-logo-ring">
+              <img src="/images/logo.jpg" alt="Pentacle Newyork Logo" />
+            </div>
+            <span>PENTACLE NEWYORK</span>
+          </div>
+          <div class="step-badge">2 / 3</div>
+        </div>
+
+        <div class="register-body">
+          <div class="register-intro">
+            <span class="mini-kicker">JUBILANT TAMILNADU 2027</span>
+            <h1 class="reg-title">Let's Get Connected.</h1>
+            <p class="reg-subtitle">Your connection with Pentacle Newyork begins here.</p>
+            <p class="reg-desc">Complete four simple details to register for the Jubilant Tamilnadu 2027 exhibition experience.</p>
+          </div>
+
+          <form id="expo-form" class="form-card" novalidate>
+            <!-- 1. Full Name -->
+            <div class="input-group" data-field="fullName">
+              <label for="fullName">Full Name</label>
+              <div class="input-wrap">
+                <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" autocomplete="name" required />
+              </div>
+              <span class="error-msg" id="err-fullName"></span>
+            </div>
+
+            <!-- 2. Mobile / WhatsApp Number -->
+            <div class="input-group" data-field="mobile">
+              <label for="mobile">Mobile / WhatsApp Number</label>
+              <div class="phone-row">
+                <select id="countryCode" name="countryCode" aria-label="Country code" class="code-select">
+                  <option value="+91" selected>🇮🇳 +91</option>
+                  <option value="+1">🇺🇸 +1</option>
+                  <option value="+44">🇬🇧 +44</option>
+                  <option value="+971">🇦🇪 +971</option>
+                  <option value="+65">🇸🇬 +65</option>
+                  <option value="+60">🇲🇾 +60</option>
+                  <option value="+61">🇦🇺 +61</option>
+                </select>
+                <div class="input-wrap flex-1">
+                  <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                  <input type="tel" id="mobile" name="mobile" inputmode="numeric" placeholder="Enter your mobile number" autocomplete="tel-national" required />
+                </div>
+              </div>
+              <span class="error-msg" id="err-mobile"></span>
+            </div>
+
+            <!-- 3. Complete Address -->
+            <div class="input-group" data-field="address">
+              <label for="address">Complete Address</label>
+              <div class="input-wrap textarea-wrap">
+                <svg class="field-icon top-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <textarea id="address" name="address" rows="3" placeholder="Enter your complete address" autocomplete="street-address" required></textarea>
+              </div>
+              <span class="error-msg" id="err-address"></span>
+            </div>
+
+            <!-- 4. Email Address -->
+            <div class="input-group" data-field="email">
+              <label for="email">Email Address</label>
+              <div class="input-wrap">
+                <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <input type="email" id="email" name="email" placeholder="Enter your email address" autocomplete="email" required />
+              </div>
+              <span class="error-msg" id="err-email"></span>
+            </div>
+
+            <!-- Privacy Consent -->
+            <div class="consent-group" data-field="consent">
+              <label class="checkbox-label">
+                <input type="checkbox" id="consent" name="consent" required />
+                <span class="custom-check"></span>
+                <span class="consent-text">I agree to share my information with Pentacle Newyork Company for exhibition follow-up and business communication. I have read the privacy notice.</span>
+              </label>
+              <span class="error-msg" id="err-consent"></span>
+            </div>
+
+            <div id="form-global-error" class="global-error" hidden></div>
+
+            <button type="submit" class="btn-primary submit-btn" id="btn-submit">
+              <span class="btn-text">COMPLETE MY REGISTRATION</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+              <span class="spinner" hidden></span>
+            </button>
+          </form>
+
+          <p class="security-note">🔒 Your details are securely encrypted &amp; stored exclusively by Pentacle Newyork Company.</p>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 3: PERSONALIZED SUCCESS & DIGITAL TICKET ==================== -->
+      <section id="screen-success" class="screen" aria-label="Registration Successful">
+        <div class="success-hero">
+          <div class="check-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <p class="success-kicker">REGISTRATION SUCCESSFUL</p>
+          <h1 class="success-name">Welcome, <span id="ticket-customer-name">Guest</span>!</h1>
+          <p class="success-sub">We're delighted to welcome you to the Pentacle Newyork family.</p>
+        </div>
+
+        <div class="success-body">
+          <!-- Branded Digital Lucky Draw Ticket -->
+          <div class="ticket-card" id="digital-ticket-preview">
+            <div class="ticket-top">
+              <div class="ticket-brand">
+                <div class="ticket-logo-ring">
+                  <img src="/images/logo.jpg" alt="Pentacle Newyork Logo" />
+                </div>
+                <div>
+                  <strong>PENTACLE NEWYORK</strong>
+                  <small>JUBILANT TAMILNADU 2027</small>
+                </div>
+              </div>
+              <span class="gift-badge" aria-hidden="true">🎁</span>
+            </div>
+
+            <div class="ticket-notch-row">
+              <span class="notch left"></span>
+              <span class="dashed-line"></span>
+              <span class="notch right"></span>
+            </div>
+
+            <div class="ticket-center">
+              <p class="token-heading">YOUR EXCLUSIVE LUCKY DRAW TOKEN</p>
+              <div class="token-value" id="ticket-token-number">PN-2027-0001</div>
+              <div class="ticket-meta-grid">
+                <div>
+                  <small>VISITOR</small>
+                  <strong id="ticket-meta-name">—</strong>
+                </div>
+                <div>
+                  <small>DATE</small>
+                  <strong id="ticket-meta-date">—</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Appreciation Message -->
+          <div class="card appreciation-card">
+            <p>Thank you for visiting Pentacle Newyork Company at Jubilant Tamilnadu 2027.</p>
+            <p>We truly appreciate your time and are delighted to connect with you.</p>
+            <p>Your journey with us begins with a simple connection, and we hope it leads to exciting opportunities ahead.</p>
+            <p><strong>Keep your unique token safe for the lucky draw!</strong></p>
+            <div class="signoff">
+              With warm wishes,<br />
+              <strong>TEAM PENTACLE NEWYORK COMPANY</strong>
+            </div>
+          </div>
+
+          <!-- Ticket Actions -->
+          <div class="ticket-actions">
+            <button type="button" class="btn-primary" id="btn-save-ticket">
+              <span>SAVE MY DIGITAL TICKET</span>
+            </button>
+            <button type="button" class="btn-secondary" id="btn-share-ticket">
+              <span>SHARE MY REGISTRATION</span>
+            </button>
+          </div>
+
+          <p class="policy-note">
+            Lucky draw eligibility and announcements follow the company's approved event policies.
+          </p>
+
+          <button type="button" class="text-link-btn" id="btn-new-visitor">
+            Register another visitor
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
